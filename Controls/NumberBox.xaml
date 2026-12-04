@@ -1,0 +1,65 @@
+<UserControl x:Class="MacroForge.Controls.NumberBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             MinWidth="86" Height="34">
+    <UserControl.Resources>
+        <Style x:Key="SpinButton" TargetType="RepeatButton">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="IsTabStop" Value="False" />
+            <Setter Property="Delay" Value="350" />
+            <Setter Property="Interval" Value="60" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RepeatButton">
+                        <Border x:Name="Bg" Background="Transparent" CornerRadius="3">
+                            <Path x:Name="Chev" Data="M0,4 L4,0 L8,4" Stroke="{StaticResource B.TextMuted}"
+                                  StrokeThickness="1.3" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Tag" Value="down">
+                                <Setter TargetName="Chev" Property="Data" Value="M0,0 L4,4 L8,0" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="{StaticResource B.CardHi}" />
+                                <Setter TargetName="Chev" Property="Stroke" Value="{StaticResource B.Text}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Border x:Name="Root" CornerRadius="7" Background="{StaticResource B.Input}"
+            BorderBrush="{StaticResource B.Border}" BorderThickness="1" SnapsToDevicePixels="True">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="20" />
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="Input" Grid.Column="0" BorderThickness="0" Background="Transparent"
+                     Padding="9,0" FontFamily="{StaticResource F.Mono}" FontSize="12.5"
+                     VerticalContentAlignment="Center" TextAlignment="Left"
+                     GotFocus="Input_GotFocus" LostFocus="Input_LostFocus" KeyDown="Input_KeyDown"
+                     PreviewMouseWheel="Input_MouseWheel" />
+
+            <TextBlock x:Name="SuffixText" Grid.Column="1" Text="" Margin="0,0,5,0"
+                       VerticalAlignment="Center" FontSize="11.5" Foreground="{StaticResource B.TextMuted}"
+                       IsHitTestVisible="False" />
+
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <RepeatButton Grid.Row="0" Style="{StaticResource SpinButton}" Click="Up_Click" />
+                <RepeatButton Grid.Row="1" Tag="down" Style="{StaticResource SpinButton}" Click="Down_Click" />
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

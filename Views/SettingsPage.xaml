@@ -1,0 +1,245 @@
+<UserControl x:Class="MacroForge.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:ctrl="clr-namespace:MacroForge.Controls"
+             mc:Ignorable="d">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="26,22,26,26">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="420" />
+                <ColumnDefinition Width="360" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,22,0">
+                <TextBlock Text="设置" Style="{StaticResource T.H1}" />
+                <TextBlock Text="全局快捷键、启动行为与数据管理。" Style="{StaticResource T.Muted}" Margin="0,5,0,0" />
+
+                <!-- 快捷键 -->
+                <Border Style="{StaticResource Card}" Margin="0,18,0,0">
+                    <StackPanel>
+                        <Grid>
+                            <TextBlock Text="全局快捷键" Style="{StaticResource T.H2}" VerticalAlignment="Center" />
+                            <Button Content="恢复默认" Style="{StaticResource Btn.Small}" Height="28"
+                                    HorizontalAlignment="Right" Click="ResetHotkeys_Click" />
+                        </Grid>
+
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="220" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="连点器 开/关" />
+                                <TextBlock Text="在任何窗口中切换连点" Style="{StaticResource T.Muted}" Margin="0,3,0,0" />
+                            </StackPanel>
+                            <ctrl:HotkeyBox x:Name="HkClicker" Grid.Column="1" HotkeyChanged="Hk_Clicker_Changed" />
+                        </Grid>
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="220" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="开始/停止录制" />
+                                <TextBlock Text="录鼠标轨迹与键盘操作" Style="{StaticResource T.Muted}" Margin="0,3,0,0" />
+                            </StackPanel>
+                            <ctrl:HotkeyBox x:Name="HkRecord" Grid.Column="1" HotkeyChanged="Hk_Record_Changed" />
+                        </Grid>
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="220" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="回放选中录制" />
+                                <TextBlock Text="在「键鼠录制」页选中的内容" Style="{StaticResource T.Muted}" Margin="0,3,0,0" />
+                            </StackPanel>
+                            <ctrl:HotkeyBox x:Name="HkPlayback" Grid.Column="1" HotkeyChanged="Hk_Playback_Changed" />
+                        </Grid>
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="220" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="停止全部" />
+                                <TextBlock Text="连点、回放、键盘宏立即停止" Style="{StaticResource T.Muted}" Margin="0,3,0,0" />
+                            </StackPanel>
+                            <ctrl:HotkeyBox x:Name="HkStop" Grid.Column="1" HotkeyChanged="Hk_Stop_Changed" />
+                        </Grid>
+
+                        <TextBlock Style="{StaticResource T.Muted}" Margin="0,14,0,0" TextWrapping="Wrap"
+                                   Text="提示：点「无」可关闭某个热键；支持 F1~F24 与 Ctrl/Alt/Shift 组合；若提示注册失败，说明该组合已被其他软件占用。" />
+                    </StackPanel>
+                </Border>
+
+                <!-- 常规 -->
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="常规" Style="{StaticResource T.H2}" />
+
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="关闭窗口时最小化到托盘" />
+                                <TextBlock Text="程序继续在后台运行，热键依然有效" Style="{StaticResource T.Muted}"
+                                           Margin="0,3,0,0" />
+                            </StackPanel>
+                            <ToggleButton x:Name="TraySwitch" Grid.Column="1" Style="{StaticResource Switch}"
+                                          VerticalAlignment="Center" Click="Toggle_Click" Tag="tray" />
+                        </Grid>
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="启动时最小化到托盘" />
+                                <TextBlock Text="开机自启时保持安静" Style="{StaticResource T.Muted}" Margin="0,3,0,0" />
+                            </StackPanel>
+                            <ToggleButton x:Name="StartMinSwitch" Grid.Column="1" Style="{StaticResource Switch}"
+                                          VerticalAlignment="Center" Click="Toggle_Click" Tag="startmin" />
+                        </Grid>
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="窗口置顶" />
+                                <TextBlock Text="界面总在其他窗口前面" Style="{StaticResource T.Muted}" Margin="0,3,0,0" />
+                            </StackPanel>
+                            <ToggleButton x:Name="TopmostSwitch" Grid.Column="1" Style="{StaticResource Switch}"
+                                          VerticalAlignment="Center" Click="Toggle_Click" Tag="topmost" />
+                        </Grid>
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="操作提示音" />
+                                <TextBlock Text="开始/停止任务时发出提示" Style="{StaticResource T.Muted}" Margin="0,3,0,0" />
+                            </StackPanel>
+                            <ToggleButton x:Name="SoundSwitch" Grid.Column="1" Style="{StaticResource Switch}"
+                                          VerticalAlignment="Center" Click="Toggle_Click" Tag="sound" />
+                        </Grid>
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="键盘宏在自身窗口内不触发" />
+                                <TextBlock Text="避免在本程序里打字时误触发" Style="{StaticResource T.Muted}"
+                                           Margin="0,3,0,0" />
+                            </StackPanel>
+                            <ToggleButton x:Name="IgnoreSelfSwitch" Grid.Column="1" Style="{StaticResource Switch}"
+                                          VerticalAlignment="Center" Click="Toggle_Click" Tag="ignoreself" />
+                        </Grid>
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="兼容模式（扫描码）" />
+                                <TextBlock Text="部分游戏只认扫描码，模拟按键无效时可开启" Style="{StaticResource T.Muted}"
+                                           Margin="0,3,0,0" />
+                            </StackPanel>
+                            <ToggleButton x:Name="ScanCodeSwitch" Grid.Column="1" Style="{StaticResource Switch}"
+                                          VerticalAlignment="Center" Click="Toggle_Click" Tag="scancode" />
+                        </Grid>
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="接受其他软件的模拟输入" />
+                                <TextBlock Text="默认忽略模拟输入以防死循环；需要串联其他宏工具时再开启"
+                                           Style="{StaticResource T.Muted}" Margin="0,3,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <ToggleButton x:Name="SimInputSwitch" Grid.Column="1" Style="{StaticResource Switch}"
+                                          VerticalAlignment="Center" Click="Toggle_Click" Tag="siminput" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <!-- 数据 -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="数据" Style="{StaticResource T.H2}" />
+                        <TextBlock Text="所有设置、宏与录制都保存在程序目录（绿色免安装）。"
+                                   Style="{StaticResource T.Muted}" Margin="0,8,0,0" TextWrapping="Wrap" />
+                        <TextBlock x:Name="DataPathText" Style="{StaticResource T.Mono}" Margin="0,10,0,0"
+                                   TextWrapping="Wrap" />
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Button Content="打开数据目录" Height="34" Style="{StaticResource Btn.Secondary}"
+                                    Click="OpenData_Click" />
+                            <Button Grid.Column="2" Content="查看日志" Height="34" Style="{StaticResource Btn.Secondary}"
+                                    Click="OpenLog_Click" />
+                        </Grid>
+
+                        <Button Content="恢复全部默认设置" Height="34" Margin="0,8,0,0" Style="{StaticResource Btn.Danger}"
+                                Click="ResetAll_Click" />
+                    </StackPanel>
+                </Border>
+
+                <!-- 日志 -->
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <Grid>
+                            <TextBlock Text="运行日志" Style="{StaticResource T.H2}" VerticalAlignment="Center" />
+                            <Button Content="刷新" Style="{StaticResource Btn.Small}" Height="26"
+                                    HorizontalAlignment="Right" Click="RefreshLog_Click" />
+                        </Grid>
+                        <ListBox x:Name="LogList" Margin="0,10,0,0" Height="200" FontFamily="{StaticResource F.Mono}"
+                                 ScrollViewer.VerticalScrollBarVisibility="Auto">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" FontFamily="{StaticResource F.Mono}" FontSize="11"
+                                               Foreground="{StaticResource B.TextDim}" TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </Border>
+
+                <!-- 关于 -->
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="关于" Style="{StaticResource T.H2}" />
+                        <TextBlock x:Name="AboutText" Style="{StaticResource T.Muted}" Margin="0,10,0,0"
+                                   TextWrapping="Wrap" />
+                        <TextBlock x:Name="HotkeyTipText" Style="{StaticResource T.Muted}" Margin="0,10,0,0"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

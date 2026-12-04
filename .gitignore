@@ -1,0 +1,13 @@
+# 构建产物
+bin/
+obj/
+MacroForge/
+
+# 本地数据（设置、宏、录制、日志）
+data/
+*.user
+*.suo
+.vs/
+
+# 发布临时文件
+*.log
