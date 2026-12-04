@@ -320,5 +320,7 @@ public sealed class AppSettings
 
     public bool ScanCodeMode { get; set; }
     public bool AcceptSimulatedInput { get; set; }
+    /// <summary>启动时自动到 GitHub 检查新版本（只提示，不自动安装）。</summary>
+    public bool AutoCheckUpdate { get; set; } = true;
     public int LastPageIndex { get; set; }
 }

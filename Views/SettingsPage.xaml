@@ -209,6 +209,41 @@
                     </StackPanel>
                 </Border>
 
+                <!-- 版本与更新 -->
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="版本与更新" Style="{StaticResource T.H2}" />
+                        <TextBlock x:Name="VersionText" Style="{StaticResource T.Muted}" Margin="0,8,0,0"
+                                   TextWrapping="Wrap" />
+
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="UpdateText" Style="{StaticResource T.Muted}" VerticalAlignment="Center"
+                                       TextWrapping="Wrap" Text="点右侧按钮检查是否有新版本" />
+                            <Button x:Name="CheckUpdateBtn" Grid.Column="2" Content="检查更新" Width="110" Height="34"
+                                    Style="{StaticResource Btn.Primary}" Click="CheckUpdate_Click" />
+                        </Grid>
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="启动时自动检查更新" />
+                                <TextBlock Text="只在状态栏提示，不会偷偷安装" Style="{StaticResource T.Muted}"
+                                           Margin="0,3,0,0" />
+                            </StackPanel>
+                            <ToggleButton x:Name="AutoUpdateSwitch" Grid.Column="1" Style="{StaticResource Switch}"
+                                          VerticalAlignment="Center" Click="Toggle_Click" Tag="autoupdate" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
                 <!-- 日志 -->
                 <Border Style="{StaticResource Card}" Margin="0,14,0,0">
                     <StackPanel>

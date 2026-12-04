@@ -61,6 +61,9 @@ public partial class App : Application
 
         Services.Start();
 
+        UpdateService.DataDir = Services.Storage.DataDir;
+        UpdateService.CleanupLeftovers();
+
         if (!Services.Settings.StartMinimized)
         {
             window.Show();
@@ -68,6 +71,14 @@ public partial class App : Application
         else
         {
             window.HideToTray();
+        }
+
+        if (Services.Settings.AutoCheckUpdate)
+        {
+            _ = UpdateService.StartupCheckAsync(msg => Dispatcher.BeginInvoke(new Action(() =>
+            {
+                try { window.SetStatus(msg); } catch { }
+            })));
         }
     }
 

@@ -57,8 +57,10 @@ public partial class SettingsPage : UserControl, IPage
         IgnoreSelfSwitch.IsChecked = s.QuickMacroIgnoreSelf;
         ScanCodeSwitch.IsChecked = s.ScanCodeMode;
         SimInputSwitch.IsChecked = s.AcceptSimulatedInput;
+        AutoUpdateSwitch.IsChecked = s.AutoCheckUpdate;
 
         DataPathText.Text = _app.Storage.DataDir;
+        VersionText.Text = $"当前版本 {UpdateService.CurrentVersionText} · 更新源 github.com/FunnyGold/MacroForge";
         UpdateHotkeyTip();
 
         var version = typeof(SettingsPage).Assembly.GetName().Version;
@@ -170,9 +172,75 @@ public partial class SettingsPage : UserControl, IPage
             case "siminput":
                 s.AcceptSimulatedInput = on;
                 break;
+            case "autoupdate":
+                s.AutoCheckUpdate = on;
+                break;
         }
 
         _app.SaveSettings();
+    }
+
+    // ------------------------------------------------------------------
+    // 更新
+    // ------------------------------------------------------------------
+    private bool _checkingUpdate;
+
+    private async void CheckUpdate_Click(object sender, RoutedEventArgs e)
+    {
+        if (_checkingUpdate) return;
+        _checkingUpdate = true;
+        CheckUpdateBtn.IsEnabled = false;
+
+        try
+        {
+            UpdateText.Text = "正在检查…";
+            var info = await UpdateService.CheckAsync();
+            if (info is null)
+            {
+                UpdateText.Text = $"已是最新版本（{UpdateService.CurrentVersionText}）";
+                _app.SetStatus("已是最新版本");
+                return;
+            }
+
+            UpdateText.Text = $"发现新版本 {info.Version}";
+            string notes = string.IsNullOrWhiteSpace(info.Notes) ? "" : "\n\n" + info.Notes;
+            var ask = MessageBox.Show(
+                $"发现新版本 {info.Version}（当前 {UpdateService.CurrentVersionText}）。{notes}\n\n要现在下载并更新吗？\n下载完成后程序会自动重启，设置和宏不受影响。",
+                "检查更新", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (ask != MessageBoxResult.Yes)
+            {
+                UpdateText.Text = $"有新版本 {info.Version}（已取消）";
+                return;
+            }
+
+            var progress = new Progress<double>(p =>
+            {
+                UpdateText.Text = $"正在下载… {p * 100:0}%";
+            });
+            string path = await UpdateService.DownloadAsync(info, progress);
+
+            UpdateText.Text = "下载完成，正在替换并重启…";
+            if (UpdateService.ApplyAndRestart(path, out string err))
+            {
+                _app.SetStatus($"已更新到 {info.Version}，正在重启");
+                (Application.Current as App)?.ExitApp();
+                return;
+            }
+
+            UpdateText.Text = "更新失败：" + err;
+            MessageBox.Show("更新失败：" + err + "\n\n可以直接到 GitHub 下载新版：\n" + UpdateService.RepoUrl,
+                "检查更新", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        catch (Exception ex)
+        {
+            UpdateText.Text = "检查失败：" + ex.Message;
+            _app.SetStatus("检查更新失败：" + ex.Message);
+        }
+        finally
+        {
+            _checkingUpdate = false;
+            CheckUpdateBtn.IsEnabled = true;
+        }
     }
 
     // ------------------------------------------------------------------
