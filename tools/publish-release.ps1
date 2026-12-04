@@ -75,13 +75,13 @@ if ($release.assets) { $existing = @($release.assets | ForEach-Object { $_.name 
 foreach ($item in @(
     @{ Path = $exe; Name = 'MacroForge.exe' },
     @{ Path = $manifestPath; Name = 'macroforge-update.json' },
-    @{ Path = (Join-Path $root '使用说明.md'); Name = '使用说明.md' }
+    @{ Path = (Join-Path $root '使用说明.md'); Name = 'manual-zh.md' }
 )) {
     if (!(Test-Path $item.Path)) { "跳过（不存在）: " + $item.Name; continue }
     if ($existing -contains $item.Name) { "跳过已存在: " + $item.Name; continue }
 
     "上传 " + $item.Name + " (" + [math]::Round((Get-Item $item.Path).Length / 1KB, 1) + " KB)…"
-    $upload = "https://uploads.github.com/repos/$Repo/releases/$($release.id)/assets?name=" + $item.Name
+    $upload = "https://uploads.github.com/repos/$Repo/releases/$($release.id)/assets?name=" + [uri]::EscapeDataString($item.Name)
     try {
         $asset = Invoke-RestMethod $upload -Method Post -Headers $headers -ContentType 'application/octet-stream' -InFile $item.Path -TimeoutSec 1800
         "  完成，state=" + $asset.state + " size=" + $asset.size
