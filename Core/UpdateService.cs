@@ -44,8 +44,27 @@ public static class UpdateService
         return c;
     }
 
-    public static Version CurrentVersion =>
-        Assembly.GetExecutingAssembly().GetName().Version ?? new Version(1, 0, 0, 0);
+    /// <summary>用 exe 的文件版本（发布时改的就是它），而不是程序集版本。</summary>
+    public static Version CurrentVersion
+    {
+        get
+        {
+            try
+            {
+                string? path = Environment.ProcessPath;
+                if (!string.IsNullOrEmpty(path))
+                {
+                    var fi = FileVersionInfo.GetVersionInfo(path);
+                    if (Version.TryParse(fi.FileVersion, out var v)) return Normalize(v);
+                }
+            }
+            catch { /* ignore */ }
+            return Normalize(Assembly.GetExecutingAssembly().GetName().Version ?? new Version(1, 0, 0));
+        }
+    }
+
+    /// <summary>只比较 主.次.修订，忽略第四位，避免 1.1.1 和 1.1.1.0 被判成不同。</summary>
+    private static Version Normalize(Version v) => new(v.Major, v.Minor, Math.Max(0, v.Build));
 
     public static string CurrentVersionText
     {
@@ -60,7 +79,7 @@ public static class UpdateService
     {
         if (string.IsNullOrWhiteSpace(text)) return null;
         string s = text.Trim().TrimStart('v', 'V');
-        return Version.TryParse(s, out var v) ? v : null;
+        return Version.TryParse(s, out var v) ? Normalize(v) : null;
     }
 
     /// <summary>检查更新；有新版返回信息，已是最新返回 null，网络失败抛异常。</summary>

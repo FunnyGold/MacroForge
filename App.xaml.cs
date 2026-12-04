@@ -14,6 +14,7 @@ public partial class App : Application
     public bool Exiting { get; private set; }
 
     private System.Threading.Mutex? _single;
+    private bool _ownsSingle;
 
     public void ExitApp()
     {
@@ -26,8 +27,23 @@ public partial class App : Application
         base.OnStartup(e);
 
         // 只允许一个实例：两个实例会各装一套键鼠钩子与热键，导致点一次变成点两次。
-        _single = new System.Threading.Mutex(true, @"Local\MacroForge.SingleInstance", out bool isFirst);
-        if (!isFirst)
+        // 自动更新时新进程会在旧进程还没退出的瞬间启动，所以这里最多等 3 秒。
+        _single = new System.Threading.Mutex(false, @"Local\MacroForge.SingleInstance");
+        bool owned = false;
+        for (int i = 0; i < 30 && !owned; i++)
+        {
+            try
+            {
+                owned = _single.WaitOne(100);
+            }
+            catch (System.Threading.AbandonedMutexException)
+            {
+                owned = true;
+            }
+            if (!owned) System.Threading.Thread.Sleep(60);
+        }
+
+        if (!owned)
         {
             MessageBox.Show(
                 "MacroForge 已经在运行了。\n\n请从任务栏或右下角托盘图标打开它。\n" +
@@ -36,6 +52,7 @@ public partial class App : Application
             Shutdown();
             return;
         }
+        _ownsSingle = true;
 
         DispatcherUnhandledException += OnUnhandled;
         AppDomain.CurrentDomain.UnhandledException += (_, args) =>
@@ -100,7 +117,7 @@ public partial class App : Application
         Native.TimeEndPeriod(1);
         try
         {
-            _single?.ReleaseMutex();
+            if (_ownsSingle) _single?.ReleaseMutex();
         }
         catch { /* ignore */ }
         _single?.Dispose();
