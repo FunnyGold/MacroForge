@@ -7,6 +7,7 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D4)
 ![.NET](https://img.shields.io/badge/.NET-8%20WPF-512BD4)
 ![Size](https://img.shields.io/badge/单文件-545%20KB-success)
+![License](https://img.shields.io/badge/license-MIT-green)
 
 ![连点器界面](docs/screenshot-clicker.png)
 
@@ -146,4 +147,8 @@ powershell -ExecutionPolicy Bypass -File tools\publish-release.ps1 -NotesFile to
 
 ## 许可
 
-本仓库暂未指定开源许可，默认保留所有权利。如需分发或商用请先联系作者。
+[MIT](LICENSE) © 2026 FunnyGold
+
+可以自由使用、修改、分发（含商用），保留版权声明即可。
+
+> 提醒一句：连点/宏这类工具在某些游戏或平台的服务条款里是被禁止的，用之前自己判断风险。
